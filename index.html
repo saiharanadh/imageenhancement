@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="google-adsense-account" content="ca-pub-1690264530755146">
+  <title>Adaptive Gamma Lab — Gamma Enhancement Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1690264530755146"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="url(#lg1)" stroke-width="2"/>
+            <path d="M8 14 Q14 6 20 14 Q14 22 8 14Z" fill="url(#lg2)" opacity="0.8"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Adaptive Gamma Lab</span>
+      </div>
+      <div class="header-badge">Digital Image Processing</div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag">✦ Adaptive Image Enhancement</div>
+    <h1 class="hero-title">
+      Gamma Correction
+      <span class="title-accent">Studio</span>
+    </h1>
+    <p class="hero-sub">Transform your images with pixel-perfect precision using adaptive gamma correction algorithms</p>
+  </section>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- Upload Zone -->
+    <div class="glass-card upload-card" id="uploadCard">
+      <div class="card-label">
+        <span class="label-dot"></span>Step 1 — Import Image
+      </div>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="6" width="36" height="36" rx="10" stroke="url(#dg)" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M24 32V18M24 18L18 24M24 18L30 24" stroke="url(#dg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="dg" x1="6" y1="6" x2="42" y2="42">
+                <stop stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="dg2" x1="18" y1="18" x2="30" y2="32">
+                <stop stop-color="#f472b6"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="drop-title">Drag & Drop your image here</p>
+        <p class="drop-sub">or click to browse files</p>
+        <div class="drop-formats">PNG · JPG · WEBP · BMP</div>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <button class="btn-upload" id="browseBtn">Browse Files</button>
+      </div>
+    </div>
+
+    <!-- Images Row -->
+    <div class="images-row" id="imagesRow">
+      <!-- Original -->
+      <div class="glass-card image-card" id="originalCard">
+        <div class="card-label">
+          <span class="label-dot label-blue"></span>Original Image
+        </div>
+        <div class="image-wrapper">
+          <img id="originalImage" src="" alt="Original" />
+          <div class="image-overlay">
+            <span class="overlay-badge">Input</span>
+          </div>
+        </div>
+        <div class="image-meta" id="imageMeta"></div>
+      </div>
+
+      <!-- Enhanced -->
+      <div class="glass-card image-card enhanced-card" id="enhancedCard">
+        <div class="card-label">
+          <span class="label-dot label-pink"></span>Enhanced Image
+          <span class="gamma-badge" id="gammaBadgeCard">γ = 1.00</span>
+        </div>
+        <div class="image-wrapper">
+          <canvas id="outputCanvas"></canvas>
+          <div class="image-overlay" id="enhancedOverlay">
+            <span class="overlay-badge overlay-pink">Output</span>
+          </div>
+          <div class="waiting-state" id="waitingState">
+            <div class="waiting-pulse"></div>
+            <p>Awaiting Enhancement</p>
+          </div>
+        </div>
+        <button class="btn-download" id="downloadBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v8M5 7l3 3 3-3M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download Enhanced
+        </button>
+      </div>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="glass-card controls-card" id="controlsCard">
+      <div class="card-label">
+        <span class="label-dot label-cyan"></span>Gamma Controls
+      </div>
+
+      <div class="controls-grid">
+        <!-- Slider Section -->
+        <div class="slider-section">
+          <div class="slider-header">
+            <span class="slider-label">Gamma Value (γ)</span>
+            <div class="gamma-display">
+              <span id="gammaDisplay">1.00</span>
+            </div>
+          </div>
+
+          <div class="slider-track-wrap">
+            <span class="track-label">0.1</span>
+            <div class="slider-container">
+              <input type="range" id="gammaSlider" min="0.1" max="3.0" step="0.01" value="1.0" />
+              <div class="slider-fill" id="sliderFill"></div>
+            </div>
+            <span class="track-label">3.0</span>
+          </div>
+
+          <div class="gamma-presets">
+            <span class="preset-label">Quick Presets:</span>
+            <button class="preset-btn" data-gamma="0.6">Brighter</button>
+            <button class="preset-btn" data-gamma="1.0">Natural</button>
+            <button class="preset-btn" data-gamma="1.8">Darker</button>
+            <button class="preset-btn" data-gamma="2.2">More Darker</button>
+          </div>
+
+          <div class="gamma-info-strip">
+            <div class="info-item">
+              <span class="info-val" id="infoMode">—</span>
+              <span class="info-key">Mode</span>
+            </div>
+            <div class="info-sep"></div>
+            <div class="info-item">
+              <span class="info-val" id="infoEffect">—</span>
+              <span class="info-key">Effect</span>
+            </div>
+            <div class="info-sep"></div>
+            <div class="info-item">
+              <span class="info-val" id="infoMidtone">—</span>
+              <span class="info-key">Mid-tone 128→</span>
+            </div>
+          </div>
+
+          <button class="btn-enhance" id="enhanceBtn" disabled>
+            <span class="btn-text">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 1l1.8 5.4H17l-5 3.6 1.8 5.4L9 12l-4.8 3.4 1.8-5.4-5-3.6h6.2L9 1z" fill="currentColor"/>
+              </svg>
+              Enhance Image
+            </span>
+            <span class="btn-shimmer"></span>
+          </button>
+        </div>
+
+        <!-- Graph Section -->
+        <div class="graph-section">
+          <div class="graph-header">
+            <span>Gamma Curve</span>
+            <span class="formula-tag">output = 255 × (input/255)<sup>γ</sup></span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="gammaChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card glass-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statResolution">—</span>
+          <span class="stat-key">Resolution</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statPixels">—</span>
+          <span class="stat-key">Pixels Processed</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">🌈</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statGamma">1.00</span>
+          <span class="stat-key">Active Gamma</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statTime">—</span>
+          <span class="stat-key">Process Time</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Adaptive Gamma Lab · Digital Image Processing · Gamma Correction Engine</p>
+    <p class="footer-formula">output = 255 × (input / 255) <sup>γ</sup></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
